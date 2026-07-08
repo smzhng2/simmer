@@ -1,0 +1,427 @@
+:root {
+  --ink: #4a3628;
+  --ink-soft: #7a6350;
+  --cream: rgba(253, 247, 236, 0.93);
+  --terracotta: #d96f4e;
+  --terracotta-deep: #c25a3b;
+  --sage: #8aa86a;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #f2dfc2;
+  color: var(--ink);
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(74, 40, 18, 0.16) 100%);
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- panels ---------- */
+
+.panel {
+  position: absolute;
+  background: var(--cream);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(90, 50, 20, 0.22), 0 2px 8px rgba(90, 50, 20, 0.1);
+  padding: 22px 24px;
+  width: 320px;
+}
+
+#entry-panel {
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+#entry-panel h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+  color: var(--terracotta-deep);
+}
+
+.tagline {
+  margin: 2px 0 16px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.hint {
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+input[type='text'],
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border: 1.5px solid rgba(122, 99, 80, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--terracotta);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--terracotta);
+  color: #fff8ef;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(217, 111, 78, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--terracotta-deep);
+  transform: translateY(-1px);
+}
+
+.primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.primary:disabled {
+  background: #c9b8a6;
+  box-shadow: none;
+  cursor: default;
+}
+
+.primary.ready {
+  animation: readyPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes readyPulse {
+  0%, 100% { box-shadow: 0 4px 14px rgba(217, 111, 78, 0.4); }
+  50% { box-shadow: 0 4px 22px rgba(217, 111, 78, 0.75); }
+}
+
+.ghost {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.ghost:hover {
+  background: rgba(122, 99, 80, 0.1);
+}
+
+.error {
+  background: rgba(198, 78, 46, 0.12);
+  border: 1px solid rgba(198, 78, 46, 0.4);
+  color: #a33f20;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.presets {
+  margin-top: 14px;
+}
+
+#preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.preset-chip {
+  border: 1.5px solid rgba(122, 99, 80, 0.3);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.preset-chip:hover {
+  background: #fff;
+  border-color: var(--terracotta);
+}
+
+/* ---------- prep ---------- */
+
+#prep-panel {
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 300px;
+}
+
+#prep-panel h2 {
+  margin: 0 0 2px;
+  font-size: 22px;
+  color: var(--terracotta-deep);
+}
+
+#prep-panel .hint {
+  display: block;
+  margin-bottom: 12px;
+}
+
+#checklist {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  max-height: 44vh;
+  overflow-y: auto;
+}
+
+#checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+#checklist .dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.18);
+}
+
+#checklist .label {
+  flex: 1;
+  transition: color 0.25s ease;
+}
+
+#checklist .check {
+  color: var(--sage);
+  font-weight: 800;
+  font-size: 16px;
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+#checklist li.checked {
+  background: rgba(138, 168, 106, 0.14);
+}
+
+#checklist li.checked .label {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: rgba(122, 99, 80, 0.5);
+}
+
+#checklist li.checked .check {
+  animation: checkPop 0.45s cubic-bezier(0.34, 1.7, 0.64, 1) forwards;
+}
+
+#checklist li.checked.no-anim .check {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes checkPop {
+  0% { opacity: 0; transform: scale(0.3); }
+  60% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.progress-note {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* ---------- cooking HUD ---------- */
+
+#cook-hud {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  background: var(--cream);
+  backdrop-filter: blur(8px);
+  padding: 12px 34px 14px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(90, 50, 20, 0.18);
+}
+
+#cook-recipe-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+#timer {
+  font-size: 46px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+#timer.urgent {
+  color: var(--terracotta-deep);
+  animation: urgentBreath 1.4s ease-in-out infinite;
+}
+
+@keyframes urgentBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+#progress-track {
+  width: 190px;
+  height: 5px;
+  margin: 6px auto 0;
+  background: rgba(122, 99, 80, 0.18);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--sage), var(--terracotta));
+  border-radius: 3px;
+  transition: width 0.4s linear;
+}
+
+#cook-hud .ghost {
+  margin-top: 4px;
+  padding: 3px;
+  font-size: 12px;
+}
+
+/* ---------- done ---------- */
+
+#done-panel {
+  /* sits over the (now empty) board so the revealed pot stays visible */
+  left: 24%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 340px;
+  animation: donePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.done-emoji {
+  font-size: 52px;
+  animation: doneWiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes doneWiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+#done-panel h2 {
+  margin: 6px 0 4px;
+  font-size: 28px;
+  color: var(--terracotta-deep);
+}
+
+#done-panel p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@keyframes donePop {
+  0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* ---------- mute ---------- */
+
+#mute {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream);
+  box-shadow: 0 4px 16px rgba(90, 50, 20, 0.2);
+  font-size: 19px;
+  transition: transform 0.12s ease;
+}
+
+#mute:hover {
+  transform: scale(1.08);
+}

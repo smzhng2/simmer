@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍲</text></svg>" />
+  <title>Simmer</title>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="ui">
+
+    <section id="entry-panel" class="panel">
+      <h1>Simmer</h1>
+      <p class="tagline">Cook along. Glance up. Never burn the pot.</p>
+      <label>Recipe
+        <input id="recipe-name" type="text" placeholder="Tonight's pot" autocomplete="off" />
+      </label>
+      <label>Cook time
+        <input id="cook-time" type="text" placeholder="20 min · 1:30 · 90s" autocomplete="off" />
+      </label>
+      <label>Ingredients <span class="hint">one per line</span>
+        <textarea id="ingredients" rows="7" spellcheck="false" placeholder="ramen noodles&#10;soft egg&#10;green onion&#10;shiitake mushrooms"></textarea>
+      </label>
+      <div id="entry-error" class="error hidden"></div>
+      <button id="start-prep" class="primary">Set up the kitchen</button>
+      <div class="presets">
+        <span class="hint">or try:</span>
+        <div id="preset-buttons"></div>
+      </div>
+    </section>
+
+    <aside id="prep-panel" class="panel hidden">
+      <h2 id="prep-recipe-name"></h2>
+      <p class="hint">Drag everything into the pot.</p>
+      <ul id="checklist"></ul>
+      <div id="prep-progress" class="progress-note"></div>
+      <button id="start-cook" class="primary" disabled>Start cooking</button>
+      <button id="back-to-entry" class="ghost">&larr; edit recipe</button>
+    </aside>
+
+    <div id="cook-hud" class="hidden">
+      <div id="cook-recipe-name"></div>
+      <div id="timer">00:00</div>
+      <div id="progress-track"><div id="progress-fill"></div></div>
+      <button id="cancel-cook" class="ghost">cancel</button>
+    </div>
+
+    <section id="done-panel" class="panel done hidden">
+      <div class="done-emoji">🍲</div>
+      <h2>It's ready!</h2>
+      <p id="done-sub"></p>
+      <button id="cook-again" class="primary">Cook another</button>
+    </section>
+
+    <button id="mute" title="toggle sound">🔔</button>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
